@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLIVAR CMIP7 Hackathon 2027 — Taipei Node</title>
+  <meta name="description" content="Official event website for the CLIVAR CMIP7 Hackathon 2027 — Taipei Node, hosted at National Taiwan University, January 6–8, 2027." />
+
+  <!-- Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#050E1D',
+              900: '#09192F',
+              800: '#102A4C',
+              700: '#1A3C66',
+            },
+            atmos: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            tealx: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle atmospheric streamline animation in hero */
+    @keyframes driftSlow {
+      0% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(-18px) translateY(6px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+    @keyframes driftReverse {
+      0% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(16px) translateY(-8px); }
+      100% { transform: translateX(0px) translateY(0px); }
+    }
+    .contour-drift-1 { animation: driftSlow 18s ease-in-out infinite; }
+    .contour-drift-2 { animation: driftReverse 24s ease-in-out infinite; }
+
+    /* Custom subtle grid texture */
+    .bg-grid-slate {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 420px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-navy-950">
+
+  <!-- =========================================================
+       STICKY FROSTED-GLASS NAVIGATION
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-navy-950/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-teal-400 flex items-center justify-center shadow-md shadow-sky-500/20">
+          <svg class="w-5 h-5 text-navy-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-white text-sm sm:text-base tracking-tight block leading-none">CMIP7 Hackathon 2027</span>
+          <span class="font-mono text-[11px] text-sky-300 tracking-wider uppercase">Taipei Node • CLIVAR</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav (Remove "hidden" to restore Venue & Travel or FAQ links) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-white transition">Overview</a>
+        <a href="#program" class="hover:text-white transition">Program</a>
+        <a href="#tracks" class="hover:text-white transition">Tracks & Data</a>
+        <a href="#logistics" class="hidden hover:text-white transition">Venue & Travel</a>
+        <a href="#organizers" class="hover:text-white transition">Organizers</a>
+        <a href="#faq" class="hidden hover:text-white transition">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#program" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-navy-950 font-semibold text-sm transition shadow-sm shadow-sky-500/30">
+          View Schedule
+        </a>
+      </div>
+
+      <!-- Mobile Drawer Button -->
+      <button id="mobile-menu-btn" aria-label="Open navigation menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer (Replace "hidden" with "block" to restore Venue & Travel or FAQ links) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+      <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Overview</a>
+      <a href="#program" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Program</a>
+      <a href="#tracks" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Tracks & Data</a>
+      <a href="#logistics" class="mobile-link hidden px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Venue & Travel</a>
+      <a href="#organizers" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Organizers</a>
+      <a href="#faq" class="mobile-link hidden px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">FAQ</a>
+      <div class="pt-2">
+        <a href="https://docs.google.com/forms/d/16X8EKlIpI0b7Tf4-0IpyOaAlkwy-__O3VWRl5pdDaso/viewform" target="_blank" rel="noopener noreferrer" class="block text-center w-full px-4 py-2.5 rounded-lg bg-sky-500 text-navy-950 font-semibold text-sm">
+          Registration Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION — STRATOSPHERIC NAVY WITH ISOBAR CONTOURS
+  ========================================================== -->
+  <section id="top" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 bg-navy-950 text-white overflow-hidden">
+    <!-- Atmospheric Gradient Glows -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-32 -right-24 w-[38rem] h-[38rem] rounded-full bg-sky-500/15 blur-3xl"></div>
+      <div class="absolute bottom-0 -left-24 w-[30rem] h-[30rem] rounded-full bg-teal-500/10 blur-3xl"></div>
+      <div class="absolute inset-0 bg-grid-slate opacity-40"></div>
+
+      <!-- Animated Atmospheric Isobar / Streamline SVG Contours -->
+      <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="contour-drift-1" stroke="url(#gradCyan)" stroke-width="1.2">
+          <path d="M-80,180 C160,110 380,260 640,210 C900,160 1120,60 1520,160" />
+          <path d="M-80,240 C190,170 410,320 690,265 C960,210 1160,120 1520,220" />
+          <path d="M-80,310 C220,240 440,390 730,330 C1010,270 1200,185 1520,290" />
+          <path d="M-80,390 C250,325 480,465 770,400 C1060,335 1240,260 1520,365" />
+        </g>
+        <g class="contour-drift-2" stroke="url(#gradTeal)" stroke-width="1" stroke-dasharray="6 6">
+          <path d="M-60,480 C240,420 510,560 820,485 C1110,415 1260,360 1520,450" />
+          <path d="M-60,555 C270,495 540,630 860,555 C1150,485 1300,435 1520,520" />
+          <ellipse cx="1140" cy="240" rx="220" ry="110" transform="rotate(-14 1140 240)" />
+          <ellipse cx="1140" cy="240" rx="145" ry="70" transform="rotate(-14 1140 240)" />
+          <ellipse cx="1140" cy="240" rx="75" ry="34" transform="rotate(-14 1140 240)" />
+        </g>
+        <defs>
+          <linearGradient id="gradCyan" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1" />
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.2" />
+          </linearGradient>
+          <linearGradient id="gradTeal" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.15" />
+            <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.35" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            WCRP / CLIVAR Global Community Event
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+            CLIVAR CMIP7 Hackathon 2027
+            <span class="block mt-2 bg-gradient-to-r from-sky-300 via-teal-300 to-amber-200 bg-clip-text text-transparent">
+              Taipei Node
+            </span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Three days of intensive, collaborative climate data analysis bringing together researchers and students across Asia-Pacific and worldwide to explore next-generation <strong class="text-white font-semibold">CMIP7</strong> simulations in Taipei.
+          </p>
+
+          <!-- Key Event Metadata Pills -->
+          <div class="mt-7 flex flex-wrap gap-3 text-sm">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span><strong>January 6–8, 2027</strong> (Wed–Fri)</span>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+              <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>National Taiwan University, Taipei</span>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#program" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-semibold text-sm sm:text-base transition shadow-lg shadow-sky-500/25">
+              Explore 3-Day Agenda
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="https://docs.google.com/forms/d/16X8EKlIpI0b7Tf4-0IpyOaAlkwy-__O3VWRl5pdDaso/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+              Registration Form
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Card: Live Countdown + Quick Stats -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-navy-900/80 backdrop-blur-xl border border-white/10 p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-sky-400">Countdown to Kickoff</p>
+                <p class="text-xs text-slate-400 mt-0.5">Jan 6, 2027 • 08:30 CST (UTC+8)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-teal-400/15 text-teal-300 font-mono text-xs border border-teal-400/20">TPE • UTC+8</span>
+            </div>
+
+            <!-- Live Countdown Grid -->
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3 my-6 text-center">
+              <div class="rounded-xl bg-navy-950/90 border border-white/10 py-3.5 px-2">
+                <span id="cd-days" class="font-mono text-2xl sm:text-3xl font-bold text-white block">--</span>
+                <span class="text-[11px] uppercase tracking-wider text-slate-400">Days</span>
+              </div>
+              <div class="rounded-xl bg-navy-950/90 border border-white/10 py-3.5 px-2">
+                <span id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold text-sky-300 block">--</span>
+                <span class="text-[11px] uppercase tracking-wider text-slate-400">Hours</span>
+              </div>
+              <div class="rounded-xl bg-navy-950/90 border border-white/10 py-3.5 px-2">
+                <span id="cd-mins" class="font-mono text-2xl sm:text-3xl font-bold text-teal-300 block">--</span>
+                <span class="text-[11px] uppercase tracking-wider text-slate-400">Mins</span>
+              </div>
+              <div class="rounded-xl bg-navy-950/90 border border-white/10 py-3.5 px-2">
+                <span id="cd-secs" class="font-mono text-2xl sm:text-3xl font-bold text-amber-300 block">--</span>
+                <span class="text-[11px] uppercase tracking-wider text-slate-400">Secs</span>
+              </div>
+            </div>
+
+            <!-- Quick Cohort Snapshot -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-center">
+              <div>
+                <p class="font-display text-xl font-bold text-white">70+</p>
+                <p class="text-xs text-slate-400">Accepted Participants</p>
+              </div>
+              <div class="border-x border-white/10">
+                <p class="font-display text-xl font-bold text-white">6</p>
+                <p class="text-xs text-slate-400">Science Tracks</p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-bold text-white">3 Days</p>
+                <p class="text-xs text-slate-400">In-Person + Tokyo Sync</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       OVERVIEW & 4-STAGE ROADMAP TO IPCC AR7
+  ========================================================== -->
+  <section id="overview" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">About the Taipei Node</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+          Accelerating Early CMIP7 Science Through Open Collaboration
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Part of the coordinated global CLIVAR CMIP7 Hackathon network, the Taipei Node brings together early-career trainees, climate modelers, and senior scientists from Taiwan and across the globe. Over three focused days at National Taiwan University, teams will analyze newly available CMIP7 simulations on pre-staged high-performance servers, share open-source analysis workflows, and synchronize findings with sister nodes such as Tokyo.
+        </p>
+      </div>
+
+      <!-- 4-Stage Milestones -->
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-300 transition">
+          <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-sky-100 text-sky-800">Stage 01 • Late Dec 2026</span>
+          <h3 class="mt-3 font-display font-bold text-lg text-navy-950">Virtual Pre-Meeting</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Online icebreaker around Dec 23 to meet team members, refine project scopes, and verify HPC server & dataset credentials in advance.
+          </p>
+        </div>
+
+        <div class="relative p-6 rounded-2xl bg-navy-950 text-white border border-sky-500/40 shadow-lg shadow-navy-950/10">
+          <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">Stage 02 • Jan 6–8, 2027</span>
+          <h3 class="mt-3 font-display font-bold text-lg text-white">Taipei Hackathon</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Three days of hands-on team hacking, keynote lectures, Taiwanese snacks, an icebreaker reception, and joint cross-node sync with Tokyo.
+          </p>
+        </div>
+
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-300 transition">
+          <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-teal-100 text-teal-800">Stage 03 • Jan–Feb 2027</span>
+          <h3 class="mt-3 font-display font-bold text-lg text-navy-950">Code & Paper Synthesis</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Teams consolidate reproducible Python/xarray notebooks on GitHub, run multi-model diagnostics, and draft rapid-turnaround collaborative papers.
+          </p>
+        </div>
+
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
+          <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">Stage 04 • Mar 15, 2027</span>
+          <h3 class="mt-3 font-display font-bold text-lg text-navy-950">IPCC AR7 Target</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Aligning community diagnostics, inter-model evaluations, and open datasets to support timely contributions toward the IPCC AR7 assessment cycle.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE 3-DAY PROGRAM (Draft ver. 261127)
+  ========================================================== -->
+  <section id="program" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">Event Schedule</p>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-[11px] font-medium">Draft ver. 261127</span>
+          </div>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+            Three-Day Taipei Node Program
+          </h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">
+            All times are in Taipei Local Time (<span class="font-mono text-slate-800">CST / UTC+8</span>). Subject to updates as keynote speakers are finalized.
+          </p>
+        </div>
+
+        <!-- Download .ics Calendar Button -->
+        <button id="download-ics-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-semibold text-sm transition shadow-sm shrink-0">
+          <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download Schedule (.ics)
+        </button>
+      </div>
+
+      <!-- Controls: Day Switcher & Category Filter -->
+      <div class="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <!-- Day Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select Hackathon Day">
+          <button data-day="all" class="day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-navy-950 text-white">All Days</button>
+          <button data-day="day1" class="day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Day 1 • Jan 6</button>
+          <button data-day="day2" class="day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Day 2 • Jan 7</button>
+          <button data-day="day3" class="day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Day 3 • Jan 8</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-1.5" aria-label="Filter by session category">
+          <span class="text-xs font-mono text-slate-400 mr-1 hidden sm:inline">Filter:</span>
+          <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-100 text-sky-800 border border-sky-200">All</button>
+          <button data-cat="hacking" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Hacking</button>
+          <button data-cat="plenary" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Plenary</button>
+          <button data-cat="keynote" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Keynote</button>
+          <button data-cat="social" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Meals & Social</button>
+        </div>
+      </div>
+
+      <!-- Program Schedule Container (Populated by JS) -->
+      <div id="agenda-container" class="mt-8 space-y-8"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RESEARCH TRACKS & CMIP7 DATA STACK
+  ========================================================== -->
+  <section id="tracks" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">Science & Computing</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+          Research Tracks & CMIP7 Infrastructure
+        </h2>
+        <p class="mt-3 text-slate-600">
+          Working groups are organized around participant interests across six core climate science themes, supported by pre-staged CMIP7 datasets and dedicated HPC onboarding on Day 1.
+        </p>
+      </div>
+
+      <!-- 6 Research Tracks -->
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Track 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-mono font-bold text-sm">01</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Climate Variability & Attribution</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            ENSO, PDO/IPO, Arctic amplification and regime shifts, SST pattern trends, Earth energy imbalance, and forced vs. internal attribution.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">tas</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">tos</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">psl</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">TOA fluxes</span>
+          </div>
+        </div>
+
+        <!-- Track 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-mono font-bold text-sm">02</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Extreme Weather Events</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Heavy rainfall extremes, compound heatwaves and droughts, wet/dry season rainfall shifts, and atmospheric river diagnostics.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">pr (daily/6hr)</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">tasmax</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">IVT</span>
+          </div>
+        </div>
+
+        <!-- Track 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-mono font-bold text-sm">03</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Atmospheric Dynamics & Monsoons</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            East Asian and Indian summer monsoons, large-scale circulation, teleconnections, moisture convergence, and precipitable water vapor.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">ua / va</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">hus / hur</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">zg500</span>
+          </div>
+        </div>
+
+        <!-- Track 4 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-mono font-bold text-sm">04</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Tropical Cyclones & Equatorial Waves</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Cyclone genesis indices, track corridors, steering flow, MJO, and Wheeler–Kiladis convectively coupled equatorial wave spectra.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">rlut (OLR)</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">ua/va 850/200</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">6-hourly</span>
+          </div>
+        </div>
+
+        <!-- Track 5 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-mono font-bold text-sm">05</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Ocean, Air-Sea & Cryosphere</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Surface heat fluxes, warm pool variability, dynamic sea-level trends, coastal ocean currents, and Arctic sea-ice concentration & thickness.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">tos</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">zos</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">uo / vo</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">siconc</span>
+          </div>
+        </div>
+
+        <!-- Track 6 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:shadow-md hover:border-sky-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-mono font-bold text-sm">06</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Land, Carbon & AI/ML Emulators</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Terrestrial water storage (TWS), surface runoff, soil moisture fluxes, urban/ecological changes, and GPU-based AI downscaling & emulators.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">evspsbl</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">mrro</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">PyTorch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Computing & Data Staging Box -->
+      <div class="mt-10 rounded-2xl bg-navy-950 text-white p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-400">Compute & Dataset Onboarding</p>
+          <h3 class="mt-2 font-display text-2xl font-bold">Pre-Staged CMIP7 Servers & Open-Source Stack</h3>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            During the <strong class="text-white">Day 1 Opening (09:00–11:00)</strong>, technical leads <strong class="text-sky-300">Jie, Lama, and Lex</strong> will guide participants through server login, JupyterHub environments, and pre-staged CMIP7 datasets (alongside CMIP6 and ERA5 benchmarks) so teams can start analyzing immediately.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">Python 3</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">xarray & dask</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">JupyterHub</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">PyTorch / GPU</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">Git & GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 text-sky-200">NetCDF / Zarr</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-navy-900/90 border border-white/10 rounded-xl p-5 font-mono text-xs text-slate-300 space-y-2.5">
+          <div class="flex items-center justify-between text-slate-400 border-b border-white/10 pb-2">
+            <span>staged_frequencies.yaml</span>
+            <span class="text-teal-400">● READY FOR JAN 2027</span>
+          </div>
+          <p><span class="text-sky-400">atmospheric_high_freq:</span> [6-hourly, daily]</p>
+          <p class="pl-3 text-slate-400">vars: pr, tas, psl, ua, va, hur, hus, zg500, rlut</p>
+          <p><span class="text-teal-400">ocean_cryosphere:</span> [daily, monthly]</p>
+          <p class="pl-3 text-slate-400">vars: tos, zos, uo, vo, tauu, siconc, sithick</p>
+          <p><span class="text-amber-300">benchmarks:</span> [CMIP6, ERA5, best-track]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VENUE, TRAVEL & TAIPEI LOGISTICS (HIDDEN — remove "hidden" class below to restore)
+  ========================================================== -->
+  <section id="logistics" class="hidden py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">Participant Guide</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+          Venue, Travel & Taipei Logistics
+        </h2>
+        <p class="mt-3 text-slate-600">
+          Practical details for navigating from Taoyuan International Airport to National Taiwan University, nearby accommodations, and daily local essentials.
+        </p>
+      </div>
+
+      <!-- 4-Tab Bar -->
+      <div class="mt-8 flex flex-wrap gap-2 border-b border-slate-200 pb-4" role="tablist" aria-label="Logistics Tabs">
+        <button data-tab="venue" class="log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-950 text-white">1. Venue & Campus Map</button>
+        <button data-tab="transit" class="log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">2. Airport & MRT Transit</button>
+        <button data-tab="hotels" class="log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">3. Accommodation</button>
+        <button data-tab="practical" class="log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">4. Visa, Meals & Weather</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <!-- Panel 1: Venue & Campus Schematic Map -->
+        <div id="panel-venue" class="log-panel grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 font-mono text-xs font-semibold">Host Venue</span>
+            <h3 class="font-display text-2xl font-bold text-navy-950">National Taiwan University (NTU)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Hosted in Da’an District, Taipei City, immediately accessible from <strong>Gongguan MRT Station (Songshan–Xindian Green Line, G07)</strong>. Specific building and room assignments for plenary talks and team breakout rooms will be announced to confirmed participants prior to the event.
+            </p>
+
+            <!-- Copyable Address Box -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Venue Address</p>
+                <p class="text-sm font-semibold text-navy-950 mt-1">No. 1, Sec. 4, Roosevelt Rd., Da’an Dist., Taipei City 10617, Taiwan</p>
+                <p class="text-xs text-slate-500 mt-0.5">國立臺灣大學（10617 臺北市大安區羅斯福路四段1號）</p>
+              </div>
+              <button onclick="copyText('No. 1, Sec. 4, Roosevelt Rd., Da\'an Dist., Taipei City 10617, Taiwan', 'Venue address copied!')" class="shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-xs font-semibold text-slate-700 transition">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">● Gongguan MRT (5–10 min walk)</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">● eduroam & NTU Guest Wi-Fi</span>
+            </div>
+          </div>
+
+          <!-- Clean SVG Schematic Map of NTU / Gongguan / Partner Hotels -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-slate-900 p-4 border border-slate-800 overflow-hidden">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2 px-1">
+                <span>SCHEMATIC AREA MAP • DA'AN, TAIPEI</span>
+                <span class="text-emerald-400">GREEN LINE (G)</span>
+              </div>
+              <svg viewBox="0 0 560 320" class="w-full h-auto rounded-xl bg-[#0B172A]" role="img" aria-label="Schematic map of NTU campus, Gongguan MRT Station, and nearby accommodations">
+                <!-- Roads -->
+                <line x1="60" y1="265" x2="520" y2="95" stroke="#1E293B" stroke-width="14" stroke-linecap="round" />
+                <line x1="60" y1="265" x2="520" y2="95" stroke="#10B981" stroke-width="3" stroke-dasharray="6 5" />
+                <line x1="150" y1="40" x2="290" y2="290" stroke="#1E293B" stroke-width="10" stroke-linecap="round" />
+                <line x1="340" y1="30" x2="420" y2="295" stroke="#1E293B" stroke-width="8" stroke-linecap="round" />
+
+                <!-- Road Labels -->
+                <text x="125" y="252" fill="#64748B" font-size="10" font-family="JetBrains Mono, monospace" transform="rotate(-20 125 252)">Roosevelt Rd. (Sec. 3–4)</text>
+                <text x="165" y="88" fill="#64748B" font-size="10" font-family="JetBrains Mono, monospace" transform="rotate(62 165 88)">Xinsheng S. Rd.</text>
+
+                <!-- NTU Campus Block -->
+                <rect x="260" y="60" width="230" height="175" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3" />
+                <text x="375" y="92" text-anchor="middle" fill="#7DD3FC" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">National Taiwan University</text>
+                <text x="375" y="108" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="Inter, sans-serif">Main Campus & Hackathon Rooms</text>
+
+                <!-- Atmospheric Sciences Marker -->
+                <circle cx="385" cy="148" r="8" fill="#0EA5E9" />
+                <circle cx="385" cy="148" r="14" fill="#0EA5E9" fill-opacity="0.22" />
+                <text x="385" y="176" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Hackathon Venue Area</text>
+
+                <!-- Gongguan MRT -->
+                <rect x="215" y="185" width="22" height="22" rx="6" fill="#10B981" />
+                <text x="226" y="200" text-anchor="middle" fill="#052E16" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">G7</text>
+                <text x="226" y="222" text-anchor="middle" fill="#A7F3D0" font-size="10" font-weight="600" font-family="Inter, sans-serif">Gongguan MRT</text>
+
+                <!-- Taipower Bldg MRT -->
+                <rect x="92" y="232" width="22" height="22" rx="6" fill="#10B981" />
+                <text x="103" y="247" text-anchor="middle" fill="#052E16" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">G8</text>
+                <text x="103" y="268" text-anchor="middle" fill="#A7F3D0" font-size="10" font-family="Inter, sans-serif">Taipower Bldg MRT</text>
+
+                <!-- Hotel 1: Howard Civil Service -->
+                <circle cx="152" cy="135" r="6" fill="#F59E0B" />
+                <text x="152" y="122" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Howard Civil Service</text>
+                <text x="152" y="152" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="Inter, sans-serif">(~10 min walk)</text>
+
+                <!-- Hotel 2: Hsiu-Chi House -->
+                <circle cx="315" cy="260" r="6" fill="#F59E0B" />
+                <text x="315" y="278" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="600" font-family="Inter, sans-serif">NTU Hsiu-Chi House</text>
+
+                <!-- Hotel 3: Just Sleep NTU -->
+                <circle cx="268" cy="198" r="5" fill="#F59E0B" />
+                <text x="285" y="218" fill="#FDE68A" font-size="9.5" font-family="Inter, sans-serif">Just Sleep NTU</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Airport & MRT Transit -->
+        <div id="panel-transit" class="log-panel hidden grid md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-xs font-semibold text-sky-600 uppercase">Step 1 • From TPE Airport</span>
+            <h4 class="mt-2 font-display font-bold text-lg text-navy-950">Taoyuan Airport MRT (Express)</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Follow signs to the Airport MRT in Terminal 1 or 2. Take the <strong>Purple Express Train</strong> directly to <strong>Taipei Main Station (A1)</strong>.
+            </p>
+            <ul class="mt-3 text-xs text-slate-500 space-y-1 font-mono">
+              <li>• Travel time: ~35 minutes</li>
+              <li>• Fare: NT$160 (~USD $5)</li>
+              <li>• Frequency: Every 15 minutes</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-xs font-semibold text-emerald-600 uppercase">Step 2 • Taipei Metro</span>
+            <h4 class="mt-2 font-display font-bold text-lg text-navy-950">Transfer to Green Line (G)</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Walk via the indoor transfer corridor to <strong>Beimen Station (G13)</strong> or <strong>Zhongshan / Chiang Kai-shek Memorial Hall</strong>, then ride the Green Line southbound to <strong>Gongguan Station (G07)</strong> (or <strong>Taipower Building G08</strong> for Howard).
+            </p>
+            <ul class="mt-3 text-xs text-slate-500 space-y-1 font-mono">
+              <li>• Travel time: ~15–20 minutes</li>
+              <li>• Fare: NT$20–25</li>
+              <li>• Exit 2 or 3 for NTU Main Gate</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-mono text-xs font-semibold text-amber-600 uppercase">Alternative & Local Cards</span>
+            <h4 class="mt-2 font-display font-bold text-lg text-navy-950">Taxi, EasyCard & TSA</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Pick up an <strong>EasyCard (悠遊卡)</strong> at the airport MRT counter or any 7-Eleven/FamilyMart for seamless MRT, bus, and convenience store payments. Metered taxis from TPE to NTU take 45–60 min (~NT$1,300–1,600).
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Accommodation -->
+        <div id="panel-hotels" class="log-panel hidden space-y-6">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-sky-900">
+            <strong>Accommodation Support:</strong> Limited accommodation support (Jan 5–9, 4 nights) has been arranged for selected funded participants at partner venues near NTU. Confirmed room assignments will be emailed directly by the local organizing committee.
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-mono text-sky-600 font-semibold">Partner Venue 1</span>
+              <h4 class="mt-1 font-display font-bold text-lg text-navy-950">NTU Hsiu-Chi House (修齊會館)</h4>
+              <p class="mt-2 text-sm text-slate-600">
+                University guest residence located right next to NTU campus and the Gongguan district. Comfortable twin and quad room options within short walking distance of the venue.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-mono text-sky-600 font-semibold">Partner Venue 2</span>
+              <h4 class="mt-1 font-display font-bold text-lg text-navy-950">Howard Civil Service International House (福華文教會館)</h4>
+              <p class="mt-2 text-sm text-slate-600">
+                Full-service academic hotel on Xinsheng South Road, roughly a 10-minute walk to NTU and 5 minutes from Taipower Building MRT Station.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-xs font-mono text-slate-500 font-semibold">Self-Booked Option</span>
+              <h4 class="mt-1 font-display font-bold text-lg text-navy-950">Just Sleep NTU (捷絲旅台大尊賢館)</h4>
+              <p class="mt-2 text-sm text-slate-600">
+                Conveniently situated right beside NTU’s main gate and Gongguan MRT Exit 2—an ideal choice for self-funded participants seeking immediate campus proximity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Visa, Meals & Weather -->
+        <div id="panel-practical" class="log-panel hidden grid md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-display font-bold text-lg text-navy-950">Visa & Invitation Letters</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Many nationalities enjoy visa-exempt entry to Taiwan (14–90 days). Participants requiring a Taiwan visitor visa or entry permit should confirm via the Participation Confirmation Form as early as possible so official invitation letters can be issued promptly.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-display font-bold text-lg text-navy-950">Meals & Taiwanese Snacks</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Morning pastries & coffee/tea, daily lunches, afternoon <strong>Taiwanese snacks & drinks</strong>, the <strong>Day 1 Icebreaker Reception</strong>, and <strong>Day 2 boxed dinner</strong> are provided on site. Vegetarian and dietary preferences are collected prior to arrival.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-display font-bold text-lg text-navy-950">January Weather & Power</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Taipei in early January is cool and occasionally rainy (typically <strong>13°C–19°C</strong>). Pack a warm jacket, layers, and a compact umbrella. Taiwan uses <strong>110V / 60Hz</strong> with Type A/B (North American style) power outlets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LOCAL ORGANIZING COMMITTEE & GLOBAL NODE NETWORK
+  ========================================================== -->
+  <section id="organizers" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">People & Coordination</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+          Local Organizing Committee & Technical Team
+        </h2>
+      </div>
+
+      <!-- LOC Cards -->
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Organizer 1 -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-full bg-navy-950 text-sky-300 font-display font-bold flex items-center justify-center text-sm">YH</div>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Yen-Ting Hwang</h3>
+            <p class="text-xs font-mono text-sky-600 mt-0.5">Co-Chair • Local Lead</p>
+            <p class="mt-2 text-sm text-slate-600">Department of Atmospheric Sciences, National Taiwan University</p>
+          </div>
+          <button onclick="copyText('ythwang@ntu.edu.tw', 'Copied ythwang@ntu.edu.tw')" class="mt-5 w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-mono text-slate-700 transition">
+            <span class="truncate">ythwang@ntu.edu.tw</span>
+            <span class="text-sky-600 font-sans font-semibold ml-2">Copy</span>
+          </button>
+        </div>
+
+        <!-- Organizer 2 -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-full bg-navy-950 text-teal-300 font-display font-bold flex items-center justify-center text-sm">ML</div>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Min-Hui Lo</h3>
+            <p class="text-xs font-mono text-teal-600 mt-0.5">Co-Chair • Local Lead</p>
+            <p class="mt-2 text-sm text-slate-600">Department of Atmospheric Sciences, National Taiwan University</p>
+          </div>
+          <button onclick="copyText('minhuilo@ntu.edu.tw', 'Copied minhuilo@ntu.edu.tw')" class="mt-5 w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-mono text-slate-700 transition">
+            <span class="truncate">minhuilo@ntu.edu.tw</span>
+            <span class="text-sky-600 font-sans font-semibold ml-2">Copy</span>
+          </button>
+        </div>
+
+        <!-- Organizer 3 -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-full bg-navy-950 text-amber-300 font-display font-bold flex items-center justify-center text-sm">WL</div>
+            <h3 class="mt-4 font-display font-bold text-lg text-navy-950">Wei-Liang Lee</h3>
+            <p class="text-xs font-mono text-amber-600 mt-0.5">Co-Chair • Academia Sinica</p>
+            <p class="mt-2 text-sm text-slate-600">Research Center for Environmental Changes (RCEC), Academia Sinica</p>
+          </div>
+          <button onclick="copyText('leelupin@as.edu.tw', 'Copied leelupin@as.edu.tw')" class="mt-5 w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-sky-50 border border-slate-200 text-xs font-mono text-slate-700 transition">
+            <span class="truncate">leelupin@as.edu.tw</span>
+            <span class="text-sky-600 font-sans font-semibold ml-2">Copy</span>
+          </button>
+        </div>
+
+        <!-- Technical Team -->
+        <div class="p-6 rounded-2xl bg-navy-950 text-white border border-navy-800 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono font-bold flex items-center justify-center text-xs">HPC</div>
+            <h3 class="mt-4 font-display font-bold text-lg text-white">Jie, Lama & Lex</h3>
+            <p class="text-xs font-mono text-sky-400 mt-0.5">Servers & Data Engineering</p>
+            <p class="mt-2 text-sm text-slate-300">HPC account setup, CMIP7 dataset staging, JupyterHub environments, and on-site technical support.</p>
+          </div>
+          <div class="mt-5 px-3 py-2 rounded-lg bg-white/10 text-xs font-mono text-teal-300 text-center">
+            Day 1 Onboarding • 09:00–11:00
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Node Network Banner -->
+      <div class="mt-10 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-300">Global Connectivity</p>
+          <h3 class="mt-1 font-display text-xl sm:text-2xl font-bold">Connected Across the CLIVAR CMIP7 Node Network</h3>
+          <p class="mt-2 text-sm text-slate-300 max-w-2xl">
+            Taipei operates in close coordination with sister hackathon nodes—including a planned <strong>online sync with the Tokyo Node</strong> on Day 3 morning—as well as broader global hubs such as Boulder.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3.5 py-2 rounded-xl bg-sky-500 text-navy-950 font-mono text-xs font-bold">● Taipei (Host)</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-slate-200 font-mono text-xs">Tokyo Node</span>
+          <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-slate-200 font-mono text-xs">Boulder / Global</span>
+        </div>
+      </div>
+
+      <!-- Host & Partner Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-200">
+        <p class="text-center font-mono text-xs uppercase tracking-widest text-slate-400 mb-6">Hosted & Supported By</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
+          <div class="px-4 py-3.5 rounded-xl bg-white border border-slate-200 font-display font-bold text-sm text-navy-900">CLIVAR / WCRP</div>
+          <div class="px-4 py-3.5 rounded-xl bg-white border border-slate-200 font-display font-bold text-sm text-navy-900">NTU Atmospheric Sciences</div>
+          <div class="px-4 py-3.5 rounded-xl bg-white border border-slate-200 font-display font-bold text-sm text-navy-900">Academia Sinica (RCEC)</div>
+          <div class="px-4 py-3.5 rounded-xl bg-white border border-slate-200 font-display font-bold text-sm text-navy-900">ESRPC Taiwan</div>
+          <div class="px-4 py-3.5 rounded-xl bg-white border border-slate-200 font-display font-bold text-sm text-navy-900 col-span-2 sm:col-span-1">NCHC Computing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FAQ ACCORDION (HIDDEN — remove "hidden" class below to restore)
+  ========================================================== -->
+  <section id="faq" class="hidden py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600">Questions & Answers</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-navy-950 tracking-tight">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div id="faq-container" class="mt-10 space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER (Remove "hidden" on Travel link to restore)
+  ========================================================== -->
+  <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <p class="font-display font-bold text-white">CLIVAR CMIP7 Hackathon 2027 — Taipei Node</p>
+        <p class="text-xs text-slate-400 mt-1">January 6–8, 2027 • National Taiwan University, Taipei, Taiwan</p>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-mono">
+        <a href="#overview" class="hover:text-white transition">Overview</a>
+        <a href="#program" class="hover:text-white transition">Program</a>
+        <a href="#logistics" class="hidden hover:text-white transition">Travel</a>
+        <a href="#organizers" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 bg-navy-950 text-white px-4 py-3 rounded-xl shadow-xl border border-sky-400/30 text-sm font-medium flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE DATA & SCRIPTS (Easy to Edit!)
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. AGENDA DATA (Edit titles, times, speakers, or notes here)
+    // ---------------------------------------------------------
+    const AGENDA_DAYS = [
+      {
+        id: 'day1',
+        label: 'Day 1',
+        dateTitle: 'January 6, 2027 (Wednesday)',
+        hours: '08:30–20:00 CST',
+        isoDate: '20270106',
+        sessions: [
+          {
+            start: '08:30', end: '09:00',
+            title: 'Registration & Badge Pickup',
+            category: 'plenary',
+            details: ['Check-in, welcome packets, and morning refreshments.']
+          },
+          {
+            start: '09:00', end: '11:00',
+            title: 'Taipei Node Opening and Welcome',
+            category: 'plenary',
+            details: [
+              'Yen-Ting, Min-Hui, and Wei-Liang: Welcome remarks and logistics',
+              'Jie, Lama, and Lex: Brief introduction to the servers and CMIP7 datasets',
+              'Participant self-introductions & Group Photo'
+            ]
+          },
+          {
+            start: '11:00', end: '12:00',
+            title: 'Team Meetings',
+            category: 'hacking',
+            details: ['Finalize working groups, assign leads, and plan Day 1 analysis goals.']
+          },
+          {
+            start: '12:00', end: '13:30',
+            title: 'Lunch',
+            category: 'social',
+            details: ['Catered lunch provided on site.']
+          },
+          {
+            start: '13:30', end: '16:00',
+            title: 'Hacking Session',
+            category: 'hacking',
+            details: ['Hands-on collaborative data analysis. Taiwanese snacks and drinks provided.']
+          },
+          {
+            start: '16:00', end: '17:30',
+            title: 'Daily Summary',
+            category: 'plenary',
+            details: ['Brief group check-ins on initial diagnostics and technical blockers.']
+          },
+          {
+            start: '17:30', end: '18:30',
+            title: 'Keynote Lecture (TBD)',
+            category: 'keynote',
+            details: ['Speaker and topic to be announced.']
+          },
+          {
+            start: '18:30', end: '20:00',
+            title: 'Icebreaker and Reception',
+            category: 'social',
+            details: ['Evening networking reception and buffet dinner.']
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        label: 'Day 2',
+        dateTitle: 'January 7, 2027 (Thursday)',
+        hours: '09:00–20:00 CST',
+        isoDate: '20270107',
+        sessions: [
+          {
+            start: '09:00', end: '10:00',
+            title: 'Keynote Lecture (TBD)',
+            category: 'keynote',
+            details: ['Speaker and topic to be announced.']
+          },
+          {
+            start: '10:00', end: '12:00',
+            title: 'Hacking Session',
+            category: 'hacking',
+            details: ['Collaborative coding, model intercomparison, and figure generation.']
+          },
+          {
+            start: '12:00', end: '13:30',
+            title: 'Lunch',
+            category: 'social',
+            details: ['Catered lunch provided on site.']
+          },
+          {
+            start: '13:30', end: '17:30',
+            title: 'Hacking Session',
+            category: 'hacking',
+            details: ['Extended afternoon sprint. Taiwanese snacks and drinks provided.']
+          },
+          {
+            start: '17:30', end: '18:30',
+            title: 'Keynote Lecture (TBD)',
+            category: 'keynote',
+            details: ['Speaker and topic to be announced.']
+          },
+          {
+            start: '18:30', end: '20:00',
+            title: 'Dinner and Daily Summary (Boxed Meals)',
+            category: 'social',
+            details: ['Working dinner with Taiwanese boxed meals and Day 2 team wrap-ups.']
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        label: 'Day 3',
+        dateTitle: 'January 8, 2027 (Friday)',
+        hours: '09:00–17:00 CST',
+        isoDate: '20270108',
+        sessions: [
+          {
+            start: '09:00', end: '10:00',
+            title: 'Keynote Lecture (TBD) or Online Meeting with Tokyo Node',
+            category: 'keynote',
+            details: ['Cross-node exchange with the Tokyo Node or invited keynote session.']
+          },
+          {
+            start: '10:00', end: '12:00',
+            title: 'Hacking Session',
+            category: 'hacking',
+            details: ['Final analysis runs, GitHub documentation, and slide preparation.']
+          },
+          {
+            start: '12:00', end: '13:30',
+            title: 'Lunch',
+            category: 'social',
+            details: ['Catered lunch provided on site.']
+          },
+          {
+            start: '13:30', end: '15:00',
+            title: 'Final Presentations 1',
+            category: 'plenary',
+            details: ['First set of science team lightning talks and key CMIP7 findings.']
+          },
+          {
+            start: '15:00', end: '15:30',
+            title: 'Break',
+            category: 'social',
+            details: ['Coffee, tea, and afternoon refreshments.']
+          },
+          {
+            start: '15:30', end: '17:00',
+            title: 'Final Presentations 2 & Taipei Node End',
+            category: 'plenary',
+            details: ['Concluding team presentations, next steps for collaborative papers, and closing remarks.']
+          }
+        ]
+      }
+    ];
+
+    const CATEGORY_STYLES = {
+      hacking: { label: 'Hacking', badge: 'bg-sky-100 text-sky-800 border-sky-200', dot: 'bg-sky-500' },
+      plenary: { label: 'Plenary', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200', dot: 'bg-indigo-500' },
+      keynote: { label: 'Keynote', badge: 'bg-amber-100 text-amber-800 border-amber-200', dot: 'bg-amber-500' },
+      social:  { label: 'Meals & Social', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', dot: 'bg-emerald-500' }
+    };
+
+    // ---------------------------------------------------------
+    // 2. FAQ DATA (Edit questions and answers here)
+    // ---------------------------------------------------------
+    const FAQ_ITEMS = [
+      {
+        q: 'How do I request an official invitation letter for my Taiwan visa?',
+        a: 'Accepted international participants who require a Taiwan visa or entry permit can request an invitation letter through the Participation Confirmation Form. Please submit your passport name and institutional affiliation as early as possible so our administrative team can issue the letter promptly.'
+      },
+      {
+        q: 'Are accommodation, meals, and travel funding provided?',
+        a: 'Meals during the 3-day hackathon (lunches, morning/afternoon snacks, Day 1 reception, and Day 2 boxed dinner) are provided for all attendees. Limited accommodation support near NTU has been allocated to selected participants based on registration requests. Airfare grants are very limited; we recommend applying to your home institution or WCRP/partner travel grants using your acceptance letter.'
+      },
+      {
+        q: 'Do I need prior experience with GitHub or collaborative coding?',
+        a: 'No! While familiarity with Python, xarray, or climate data analysis is helpful, participants at all career and coding stages are welcome. Teams combine experienced modelers and first-time hackathon participants, and we will provide starter notebooks and server onboarding on Day 1.'
+      },
+      {
+        q: 'How will we access the CMIP7 datasets and computing servers?',
+        a: 'Datasets will be pre-staged on our dedicated servers (including NCHC/local compute resources) with JupyterHub access. Account instructions will be shared ahead of the late-December virtual pre-meeting, followed by a live server walkthrough on Day 1 morning by Jie, Lama, and Lex.'
+      },
+      {
+        q: 'What if unexpected visa delays prevent me from attending in person?',
+        a: 'The Taipei Node is primarily designed for intensive in-person collaboration. However, if you face unavoidable visa delays, please contact the local organizing committee immediately so we can discuss fallback coordination with your science team.'
+      },
+      {
+        q: 'What should I bring to the hackathon?',
+        a: 'Please bring your own laptop and charger (Taiwan uses 110V Type A/B plugs), a reusable water bottle or mug, and warm layers plus a compact umbrella for Taipei’s cool January weather.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. RENDER AGENDA WITH DAY & CATEGORY FILTERS
+    // ---------------------------------------------------------
+    let activeDay = 'all';
+    let activeCategory = 'all';
+
+    function renderAgenda() {
+      const container = document.getElementById('agenda-container');
+      const daysToShow = activeDay === 'all'
+        ? AGENDA_DAYS
+        : AGENDA_DAYS.filter(d => d.id === activeDay);
+
+      let html = '';
+
+      daysToShow.forEach(day => {
+        const filteredSessions = activeCategory === 'all'
+          ? day.sessions
+          : day.sessions.filter(s => s.category === activeCategory);
+
+        if (filteredSessions.length === 0) return;
+
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-navy-950 text-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-xs font-bold uppercase">${day.label}</span>
+                <h3 class="font-display font-bold text-lg">${day.dateTitle}</h3>
+              </div>
+              <span class="font-mono text-xs text-slate-300">${day.hours}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${filteredSessions.map(s => {
+                const cat = CATEGORY_STYLES[s.category];
+                return `
+                  <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 hover:bg-slate-50/80 transition">
+                    <div class="sm:w-36 shrink-0 flex items-center gap-2 font-mono text-sm font-semibold text-navy-900">
+                      <span class="w-2 h-2 rounded-full ${cat.dot} shrink-0"></span>
+                      <span>${s.start}–${s.end}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="font-display font-bold text-base text-navy-950">${s.title}</h4>
+                        <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-medium ${cat.badge}">${cat.label}</span>
+                      </div>
+                      <ul class="mt-1.5 space-y-1 text-sm text-slate-600">
+                        ${s.details.map(line => `<li class="flex items-start gap-2"><span class="text-slate-400 select-none">•</span><span>${line}</span></li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || `
+        <div class="p-10 text-center bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">
+          No sessions match this filter combination.
+        </div>
+      `;
+    }
+
+    // Bind Day Tabs
+    document.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDay = btn.dataset.day;
+        document.querySelectorAll('.day-tab').forEach(b => {
+          const isSelected = b.dataset.day === activeDay;
+          b.className = isSelected
+            ? 'day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-navy-950 text-white'
+            : 'day-tab px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderAgenda();
+      });
+    });
+
+    // Bind Category Pills
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          const isSelected = b.dataset.cat === activeCategory;
+          b.className = isSelected
+            ? 'cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-100 text-sky-800 border border-sky-200'
+            : 'cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+        });
+        renderAgenda();
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 4. GENERATE & DOWNLOAD VALID .ICS CALENDAR (Asia/Taipei)
+    // ---------------------------------------------------------
+    document.getElementById('download-ics-btn').addEventListener('click', () => {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//CLIVAR CMIP7 Hackathon 2027//Taipei Node//EN',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:CMIP7 Hackathon 2027 - Taipei Node',
+        'X-WR-TIMEZONE:Asia/Taipei',
+        'BEGIN:VTIMEZONE',
+        'TZID:Asia/Taipei',
+        'BEGIN:STANDARD',
+        'DTSTART:19700101T000000',
+        'TZOFFSETFROM:+0800',
+        'TZOFFSETTO:+0800',
+        'TZNAME:CST',
+        'END:STANDARD',
+        'END:VTIMEZONE'
+      ];
+
+      AGENDA_DAYS.forEach(day => {
+        day.sessions.forEach((s, idx) => {
+          const dtStart = `${day.isoDate}T${s.start.replace(':', '')}00`;
+          const dtEnd = `${day.isoDate}T${s.end.replace(':', '')}00`;
+          const desc = s.details.join(' | ').replace(/,/g, '\\,').replace(/;/g, '\\;');
+          const summary = s.title.replace(/,/g, '\\,').replace(/;/g, '\\;');
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:cmip7-taipei-2027-${day.id}-${idx}@ntu.edu.tw`,
+            `DTSTART;TZID=Asia/Taipei:${dtStart}`,
+            `DTEND;TZID=Asia/Taipei:${dtEnd}`,
+            `SUMMARY:${summary}`,
+            `DESCRIPTION:${desc}`,
+            'LOCATION:National Taiwan University\\, Taipei\\, Taiwan',
+            'END:VEVENT'
+          );
+        });
+      });
+
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CMIP7-Hackathon-2027-Taipei-Schedule.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar file (.ics) downloaded!');
+    });
+
+    // ---------------------------------------------------------
+    // 5. LIVE COUNTDOWN TIMER TO JAN 6, 2027 08:30 UTC+8
+    // ---------------------------------------------------------
+    const TARGET_TS = new Date('2027-01-06T08:30:00+08:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, TARGET_TS - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // ---------------------------------------------------------
+    // 6. LOGISTICS 4-TAB SWITCHER
+    // ---------------------------------------------------------
+    document.querySelectorAll('.log-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.log-tab').forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-navy-950 text-white'
+            : 'log-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.querySelectorAll('.log-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+        });
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 7. FAQ ACCORDION
+    // ---------------------------------------------------------
+    function renderFAQ() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="accordion-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
+            <span class="font-display font-bold text-sm sm:text-base text-navy-950">${item.q}</span>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              ${item.a}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          const isOpen = item.classList.contains('open');
+          item.classList.toggle('open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 8. COPY HELPER, TOAST & MOBILE MENU
+    // ---------------------------------------------------------
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize everything
+    renderAgenda();
+    renderFAQ();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
